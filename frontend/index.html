@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shortest Path Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Shortest Path Optimization System</h1>
+            <p>Visualize pathfinding algorithms in action</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="algorithm">Algorithm:</label>
+                <select id="algorithm">
+                    <option value="bfs">Breadth-First Search (BFS)</option>
+                    <option value="dfs">Depth-First Search (DFS)</option>
+                    <option value="dijkstra" selected>Dijkstra's Algorithm</option>
+                    <option value="bellman_ford">Bellman-Ford</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="start-node">Start Node:</label>
+                <input type="text" id="start-node" placeholder="e.g., A">
+            </div>
+
+            <div class="control-group">
+                <label for="end-node">End Node:</label>
+                <input type="text" id="end-node" placeholder="e.g., F">
+            </div>
+
+            <div class="button-group">
+                <button id="visualize-btn" class="btn btn-primary">Visualize Path</button>
+                <button id="reset-btn" class="btn btn-secondary">Reset</button>
+                <button id="clear-btn" class="btn btn-danger">Clear Graph</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="graph-canvas"></canvas>
+            </div>
+
+            <div class="info-panel">
+                <h3>Information</h3>
+                <div id="algorithm-info" class="info-section">
+                    <h4>Algorithm: <span id="current-algorithm">Dijkstra's</span></h4>
+                    <p id="algorithm-description">
+                        Dijkstra's algorithm finds the shortest path between nodes in a weighted graph with non-negative edge weights.
+                    </p>
+                </div>
+
+                <div id="result-info" class="info-section">
+                    <h4>Results</h4>
+                    <p>Path: <span id="path-result">-</span></p>
+                    <p>Distance: <span id="distance-result">-</span></p>
+                    <p>Nodes Visited: <span id="visited-count">-</span></p>
+                </div>
+
+                <div id="instructions" class="info-section">
+                    <h4>Instructions</h4>
+                    <ul>
+                        <li>Click to add nodes</li>
+                        <li>Click and drag between nodes to create edges</li>
+                        <li>Right-click nodes to delete</li>
+                        <li>Select start and end nodes</li>
+                        <li>Click "Visualize Path" to see the algorithm in action</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
